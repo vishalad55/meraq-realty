@@ -16,6 +16,7 @@ export default function Navbar() {
 
   const links = [
     { href: "/properties", label: "Properties" },
+    { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
     { href: "/admin", label: "Admin" },
   ];
