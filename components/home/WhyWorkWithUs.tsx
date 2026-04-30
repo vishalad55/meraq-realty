@@ -41,7 +41,7 @@ export default function WhyWorkWithUs() {
         >
           <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">The Difference</p>
           <h2 className="font-serif text-display-sm text-off-white">
-            Why <em className="font-normal italic text-gold">MERAQ</em>
+            Why <em className="font-normal italic text-gold">MoneRealty</em>
           </h2>
         </motion.div>
 

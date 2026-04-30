@@ -21,6 +21,7 @@ CREATE TABLE properties (
   maps_embed_url TEXT DEFAULT '',
   featured BOOLEAN DEFAULT false,
   images JSONB DEFAULT '[]'::jsonb,
+  videos JSONB DEFAULT '[]'::jsonb,
   created_at TIMESTAMPTZ DEFAULT now(),
   updated_at TIMESTAMPTZ DEFAULT now()
 );
@@ -76,5 +77,5 @@ CREATE TRIGGER properties_updated_at
   FOR EACH ROW
   EXECUTE FUNCTION update_updated_at();
 
--- Create storage bucket for property images
+-- Create storage bucket for property images & videos
 -- Run this in Supabase Dashboard > Storage > Create bucket named "property-images" (public)

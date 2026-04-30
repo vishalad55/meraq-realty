@@ -2,6 +2,11 @@ export type PropertyType = "residential" | "commercial" | "land" | "warehousing"
 
 export type PropertyStatus = "available" | "under_negotiation" | "sold";
 
+export interface MediaItem {
+  url: string;
+  type: "image" | "video";
+}
+
 export interface Property {
   id: string;
   title: string;
@@ -20,6 +25,7 @@ export interface Property {
   maps_embed_url: string;
   featured: boolean;
   images: string[];
+  videos: string[];
   created_at: string;
   updated_at: string;
 }

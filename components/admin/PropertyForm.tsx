@@ -29,6 +29,7 @@ const defaultForm = {
   maps_embed_url: "",
   featured: false,
   images: [] as string[],
+  videos: [] as string[],
 };
 
 export default function PropertyForm({ property, mode }: Props) {
@@ -38,10 +39,12 @@ export default function PropertyForm({ property, mode }: Props) {
       ? {
           ...property,
           highlights: property.highlights?.length ? property.highlights : [""],
+          videos: property.videos || [],
         }
       : defaultForm
   );
   const [uploading, setUploading] = useState(false);
+  const [uploadingVideos, setUploadingVideos] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
@@ -109,10 +112,54 @@ export default function PropertyForm({ property, mode }: Props) {
     []
   );
 
+  const handleVideoUpload = useCallback(
+    async (files: FileList | null) => {
+      if (!files || files.length === 0) return;
+      setUploadingVideos(true);
+
+      const uploadedUrls: string[] = [];
+
+      for (const file of Array.from(files)) {
+        const fileExt = file.name.split(".").pop();
+        const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
+        const filePath = `properties/videos/${fileName}`;
+
+        const { error: uploadError } = await supabase.storage
+          .from("property-images")
+          .upload(filePath, file);
+
+        if (uploadError) {
+          console.error("Video upload error:", uploadError);
+          continue;
+        }
+
+        const { data: urlData } = supabase.storage
+          .from("property-images")
+          .getPublicUrl(filePath);
+
+        uploadedUrls.push(urlData.publicUrl);
+      }
+
+      setForm((prev) => ({
+        ...prev,
+        videos: [...prev.videos, ...uploadedUrls],
+      }));
+      setUploadingVideos(false);
+    },
+    []
+  );
+
   const removeImage = (index: number) => {
     setForm({
       ...form,
       images: form.images.filter((_, i) => i !== index),
+    });
+  };
+
+  const removeVideo = (index: number) => {
+    setForm({
+      ...form,
+      videos: form.videos.filter((_, i) => i !== index),
     });
   };
 
@@ -122,6 +169,14 @@ export default function PropertyForm({ property, mode }: Props) {
     const [moved] = images.splice(from, 1);
     images.splice(to, 0, moved);
     setForm({ ...form, images });
+  };
+
+  const moveVideo = (from: number, to: number) => {
+    if (to < 0 || to >= form.videos.length) return;
+    const videos = [...form.videos];
+    const [moved] = videos.splice(from, 1);
+    videos.splice(to, 0, moved);
+    setForm({ ...form, videos });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -148,6 +203,7 @@ export default function PropertyForm({ property, mode }: Props) {
       maps_embed_url: form.maps_embed_url,
       featured: form.featured,
       images: form.images,
+      videos: form.videos,
     };
 
     let result;
@@ -391,8 +447,6 @@ export default function PropertyForm({ property, mode }: Props) {
       {/* Image Upload */}
       <div>
         <label className={labelClass}>Images (first = hero)</label>
-
-        {/* Upload area */}
         <div
           className="border-2 border-dashed border-white/10 p-8 text-center hover:border-gold/30 transition-colors cursor-pointer"
           onDragOver={(e) => e.preventDefault()}
@@ -417,7 +471,6 @@ export default function PropertyForm({ property, mode }: Props) {
           </label>
         </div>
 
-        {/* Image previews */}
         {form.images.length > 0 && (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
             {form.images.map((img, i) => (
@@ -436,29 +489,63 @@ export default function PropertyForm({ property, mode }: Props) {
                 )}
                 <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
                   {i > 0 && (
-                    <button
-                      type="button"
-                      onClick={() => moveImage(i, i - 1)}
-                      className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30"
-                    >
-                      ←
-                    </button>
+                    <button type="button" onClick={() => moveImage(i, i - 1)} className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30">←</button>
                   )}
-                  <button
-                    type="button"
-                    onClick={() => removeImage(i)}
-                    className="text-red-400 text-xs px-2 py-1 bg-white/20 hover:bg-red-400/30"
-                  >
-                    ×
-                  </button>
+                  <button type="button" onClick={() => removeImage(i)} className="text-red-400 text-xs px-2 py-1 bg-white/20 hover:bg-red-400/30">×</button>
                   {i < form.images.length - 1 && (
-                    <button
-                      type="button"
-                      onClick={() => moveImage(i, i + 1)}
-                      className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30"
-                    >
-                      →
-                    </button>
+                    <button type="button" onClick={() => moveImage(i, i + 1)} className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30">→</button>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Video Upload */}
+      <div>
+        <label className={labelClass}>Videos (first = hero video if present)</label>
+        <div
+          className="border-2 border-dashed border-white/10 p-8 text-center hover:border-gold/30 transition-colors cursor-pointer"
+          onDragOver={(e) => e.preventDefault()}
+          onDrop={(e) => {
+            e.preventDefault();
+            handleVideoUpload(e.dataTransfer.files);
+          }}
+        >
+          <input
+            type="file"
+            multiple
+            accept="video/mp4,video/webm,video/mov,video/quicktime"
+            onChange={(e) => handleVideoUpload(e.target.files)}
+            className="hidden"
+            id="video-upload"
+          />
+          <label htmlFor="video-upload" className="cursor-pointer">
+            <p className="text-off-white/30 text-sm mb-1">
+              {uploadingVideos ? "Uploading videos..." : "Drag & drop videos or click to browse"}
+            </p>
+            <p className="text-off-white/15 text-xs">MP4, WebM, MOV</p>
+          </label>
+        </div>
+
+        {form.videos.length > 0 && (
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mt-4">
+            {form.videos.map((vid, i) => (
+              <div key={i} className="relative group aspect-video bg-white/5 overflow-hidden">
+                <video src={vid} className="w-full h-full object-cover" muted playsInline />
+                {i === 0 && (
+                  <span className="absolute top-1 left-1 px-1.5 py-0.5 bg-gold text-charcoal text-[8px] tracking-wider uppercase">
+                    Hero Video
+                  </span>
+                )}
+                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  {i > 0 && (
+                    <button type="button" onClick={() => moveVideo(i, i - 1)} className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30">←</button>
+                  )}
+                  <button type="button" onClick={() => removeVideo(i)} className="text-red-400 text-xs px-2 py-1 bg-white/20 hover:bg-red-400/30">×</button>
+                  {i < form.videos.length - 1 && (
+                    <button type="button" onClick={() => moveVideo(i, i + 1)} className="text-white text-xs px-2 py-1 bg-white/20 hover:bg-white/30">→</button>
                   )}
                 </div>
               </div>
