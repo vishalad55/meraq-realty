@@ -7,6 +7,8 @@ import FeaturedProperties from "@/components/home/FeaturedProperties";
 import StatsCounter from "@/components/home/StatsCounter";
 import CategoryShowcase from "@/components/home/CategoryShowcase";
 import WhyWorkWithUs from "@/components/home/WhyWorkWithUs";
+import FounderIntro from "@/components/home/FounderIntro";
+import LogoMarquee from "@/components/home/LogoMarquee";
 
 async function getFeaturedProperties(): Promise<Property[]> {
   const { data, error } = await supabase
@@ -35,6 +37,8 @@ export default async function HomePage() {
       <StatsCounter />
       <FeaturedProperties properties={featured} />
       <CategoryShowcase />
+      <FounderIntro />
+      <LogoMarquee />
       <WhyWorkWithUs />
       <Footer />
     </main>

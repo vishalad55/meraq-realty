@@ -11,36 +11,30 @@ import MagneticButton from "@/components/ui/MagneticButton";
 
 function LogoCarousel() {
   const logos = siteConfig.partnerLogos;
-  // Duplicate for seamless loop
   const doubled = [...logos, ...logos];
 
   return (
-    <div className="overflow-hidden py-12 border-y border-white/5">
+    <div className="overflow-hidden py-8 border-y border-white/5">
       <motion.div
         animate={{ x: [0, -50 * logos.length] }}
         transition={{
           x: {
             repeat: Infinity,
             repeatType: "loop",
-            duration: 25,
+            duration: 30,
             ease: "linear",
           },
         }}
-        className="flex items-center gap-16 whitespace-nowrap"
+        className="flex items-center gap-3 whitespace-nowrap"
       >
         {doubled.map((partner, i) => (
           <div
             key={`${partner.name}-${i}`}
-            className="flex-shrink-0 w-[140px] h-[50px] relative opacity-40 hover:opacity-80 transition-opacity duration-500 grayscale hover:grayscale-0"
-            data-hover
+            className="flex-shrink-0 px-5 py-3 border border-white/[0.06] bg-white/[0.015] hover:border-gold/20 hover:bg-gold/[0.03] transition-all duration-500"
           >
-            <Image
-              src={partner.logo}
-              alt={partner.name}
-              fill
-              className="object-contain"
-              sizes="140px"
-            />
+            <span className="text-[11px] tracking-[0.12em] uppercase text-off-white/35 hover:text-off-white/60 transition-colors duration-500 font-medium">
+              {partner.name}
+            </span>
           </div>
         ))}
       </motion.div>
