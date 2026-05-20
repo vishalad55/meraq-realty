@@ -61,14 +61,14 @@ export default function LogoMarquee() {
           <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
             <div>
               <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">
-                Trusted By Industry Leaders
+                A Legacy of Trust
               </p>
               <h2 className="font-serif text-3xl md:text-4xl text-off-white">
-                Associated <em className="font-normal italic text-gold">Brands</em>
+                Our Esteemed <em className="font-normal italic text-gold">Clients</em>
               </h2>
             </div>
             <p className="text-xs text-off-white/25 tracking-wide max-w-xs">
-              Proud to have partnered with 60+ prestigious companies across India
+              60+ prestigious companies across India have placed their trust in us
             </p>
           </div>
         </ScrollReveal>

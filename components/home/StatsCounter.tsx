@@ -75,11 +75,10 @@ export default function StatsCounter() {
       </motion.div>
 
       <div className="max-w-6xl mx-auto px-6 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-12 md:gap-16">
-          <Counter value={siteConfig.stats.totalListings} suffix="+" label="Listings" delay={0} />
-          <Counter value={siteConfig.stats.cities} label="Cities" delay={0.15} />
-          <Counter value={siteConfig.stats.yearsExperience} suffix="+" label="Years Experience" delay={0.3} />
-          <Counter value={siteConfig.stats.clientsServed} suffix="+" label="Clients Served" delay={0.45} />
+        <div className="grid grid-cols-3 gap-12 md:gap-16">
+          <Counter value={siteConfig.stats.cities} label="Cities" delay={0} />
+          <Counter value={siteConfig.stats.yearsExperience} suffix="+" label="Years Experience" delay={0.15} />
+          <Counter value={siteConfig.stats.clientsServed} suffix="+" label="Clients Served" delay={0.3} />
         </div>
       </div>
     </section>

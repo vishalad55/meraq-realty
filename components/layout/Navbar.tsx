@@ -36,7 +36,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-6 md:px-12 py-5">
           <Link
             href="/"
-            className="font-serif text-xl md:text-2xl font-semibold tracking-[0.15em] text-off-white hover:text-gold transition-colors duration-300"
+            className="font-serif text-xl md:text-2xl font-semibold tracking-[0.15em] uppercase text-off-white hover:text-gold transition-colors duration-300"
             data-hover
           >
             {siteConfig.name}
