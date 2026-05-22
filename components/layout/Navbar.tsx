@@ -18,7 +18,6 @@ export default function Navbar() {
     { href: "/properties", label: "Properties" },
     { href: "/about", label: "About" },
     { href: "/contact", label: "Contact" },
-    { href: "/admin", label: "Admin" },
   ];
 
   return (

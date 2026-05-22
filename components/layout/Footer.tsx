@@ -36,6 +36,7 @@ export default function Footer() {
                 { href: "/properties", label: "Properties" },
                 { href: "/about", label: "About Us" },
                 { href: "/contact", label: "Contact" },
+                { href: "/admin", label: "Admin" },
               ].map((link) => (
                 <Link
                   key={link.href}

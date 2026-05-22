@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import ScrollReveal from "@/components/ui/ScrollReveal";
@@ -40,15 +40,9 @@ const categories = [
 export default function CategoryShowcase() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, margin: "-100px" });
-  const scrollRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: scrollRef,
-    offset: ["start end", "end start"],
-  });
-  const x = useTransform(scrollYProgress, [0, 1], ["0%", "-20%"]);
 
   return (
-    <section className="py-24 md:py-40 overflow-hidden" ref={scrollRef}>
+    <section className="py-24 md:py-40">
       <div className="max-w-7xl mx-auto px-6 md:px-12 mb-16" ref={ref}>
         <ScrollReveal>
           <p className="text-xs tracking-[0.3em] uppercase text-gold mb-4">Explore by</p>
@@ -58,11 +52,8 @@ export default function CategoryShowcase() {
         </ScrollReveal>
       </div>
 
-      {/* Horizontal scroll with scroll-linked movement on desktop */}
-      <motion.div
-        style={{ x }}
-        className="flex gap-5 px-6 md:px-12 md:pl-[10%]"
-      >
+      {/* Horizontally scrollable on both desktop and mobile */}
+      <div className="flex gap-5 px-6 md:px-12 md:pl-[10%] overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 cursor-grab active:cursor-grabbing [-webkit-overflow-scrolling:touch] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {categories.map((cat, i) => (
           <motion.div
             key={cat.type}
@@ -73,7 +64,7 @@ export default function CategoryShowcase() {
               duration: 0.8,
               ease: [0.25, 0.1, 0.25, 1],
             }}
-            className="w-[85vw] md:w-[380px] flex-shrink-0"
+            className="w-[85vw] md:w-[380px] flex-shrink-0 snap-start"
           >
             <Link href={`/properties?type=${cat.type}`}>
               <div className="group relative h-[450px] md:h-[550px] overflow-hidden" data-hover>
@@ -114,7 +105,7 @@ export default function CategoryShowcase() {
             </Link>
           </motion.div>
         ))}
-      </motion.div>
+      </div>
     </section>
   );
 }

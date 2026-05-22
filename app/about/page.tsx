@@ -214,18 +214,14 @@ export default function AboutPage() {
         <LogoCarousel />
       </section>
 
-      {/* Values / Philosophy */}
+      {/* Theme */}
       <section className="py-24 md:py-32 bg-off-white/[0.02]">
         <div className="max-w-5xl mx-auto px-6 md:px-12 text-center">
           <ScrollReveal>
-            <p className="text-xs tracking-[0.3em] uppercase text-gold mb-6">Our Philosophy</p>
+            <p className="text-xs tracking-[0.3em] uppercase text-gold mb-6">Our Theme</p>
             <blockquote className="font-serif text-3xl md:text-4xl lg:text-5xl text-off-white/80 leading-[1.3] italic">
-              &ldquo;Every property transaction should be transparent, efficient,
-              and rewarding for all parties.&rdquo;
+              &ldquo;Great things happen when Mukesh Mewada gets involved.&rdquo;
             </blockquote>
-            <p className="text-sm text-off-white/30 mt-8 tracking-wider">
-              — {siteConfig.founder.name}
-            </p>
           </ScrollReveal>
         </div>
       </section>

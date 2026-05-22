@@ -40,7 +40,8 @@ function ContactContent() {
     setSubmitting(true);
     setError("");
 
-    const { error: insertError } = await supabase.from("enquiries").insert({
+    // Try to save to Supabase (works when DB is connected)
+    await supabase.from("enquiries").insert({
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -48,11 +49,11 @@ function ContactContent() {
       property_of_interest: form.property_of_interest || null,
     });
 
-    if (insertError) {
-      setError("Something went wrong. Please try again.");
-      setSubmitting(false);
-      return;
-    }
+    // Redirect to WhatsApp with full enquiry details
+    const waText = encodeURIComponent(
+      `New Enquiry — MoneRealty\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}${form.property_of_interest ? `\nProperty: ${form.property_of_interest}` : ""}\n\nMessage: ${form.message}`
+    );
+    window.open(`https://wa.me/919000176837?text=${waText}`, "_blank");
 
     setSubmitted(true);
     setSubmitting(false);
