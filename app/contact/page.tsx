@@ -53,7 +53,7 @@ function ContactContent() {
     const waText = encodeURIComponent(
       `New Enquiry — MoneRealty\n\nName: ${form.name}\nEmail: ${form.email}\nPhone: ${form.phone || "Not provided"}${form.property_of_interest ? `\nProperty: ${form.property_of_interest}` : ""}\n\nMessage: ${form.message}`
     );
-    window.open(`https://wa.me/919000176837?text=${waText}`, "_blank");
+    window.open(`https://wa.me/919000251596?text=${waText}`, "_blank");
 
     setSubmitted(true);
     setSubmitting(false);

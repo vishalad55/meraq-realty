@@ -8,7 +8,7 @@ const WHATSAPP_PATH =
 export default function WhatsAppButton() {
   return (
     <motion.a
-      href="https://wa.me/919000176837"
+      href="https://wa.me/919000251596"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

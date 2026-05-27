@@ -37,10 +37,10 @@ function Counter({ value, suffix = "", label, delay = 0 }: { value: number; suff
       transition={{ delay, duration: 0.8, ease: [0.25, 0.1, 0.25, 1] }}
       className="text-center relative"
     >
-      <div className="font-serif text-6xl md:text-8xl text-gold tabular-nums">
+      <div className="font-serif text-5xl md:text-8xl text-gold tabular-nums">
         {count}{suffix}
       </div>
-      <div className="mt-4 text-[10px] tracking-[0.25em] uppercase text-off-white/30">
+      <div className="mt-4 text-[9px] md:text-[10px] tracking-[0.12em] md:tracking-[0.25em] uppercase text-off-white/30 leading-tight">
         {label}
       </div>
       {/* Decorative line */}
