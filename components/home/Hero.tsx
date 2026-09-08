@@ -32,7 +32,7 @@ const SLIDES = [
   },
 ];
 
-const SLIDE_DURATION = 2800;
+const SLIDE_DURATION = 4200;
 
 function CinematicSlideshow() {
   const [current, setCurrent] = useState(0);
@@ -49,17 +49,20 @@ function CinematicSlideshow() {
       <AnimatePresence mode="sync">
         <motion.div
           key={current}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
+          initial={{ clipPath: "inset(0% 50% 0% 50%)", opacity: 0.4 }}
+          animate={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 1 }}
+          exit={{ clipPath: "inset(0% 0% 0% 0%)", opacity: 0 }}
+          transition={{
+            clipPath: { duration: 1.6, ease: [0.65, 0, 0.35, 1] },
+            opacity: { duration: 1.4, ease: "easeInOut" },
+          }}
           className="absolute inset-0"
         >
           <motion.div
             className="absolute inset-0"
-            initial={{ scale: 1 }}
-            animate={{ scale: 1.08 }}
-            transition={{ duration: SLIDE_DURATION / 1000 + 0.9, ease: "linear" }}
+            initial={{ scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: SLIDE_DURATION / 1000 + 1.6, ease: "easeOut" }}
           >
             <Image
               src={SLIDES[current].src}
@@ -111,38 +114,38 @@ export default function Hero() {
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.4, duration: 0.8 }}
-          className="mb-6 flex flex-col items-center gap-3"
+          className="mb-4 flex flex-col items-center gap-2.5"
         >
-          <div className="flex items-center gap-5">
+          <div className="flex items-center gap-4">
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.6, duration: 0.6 }}
-              className="block h-[1px] w-10 md:w-14 bg-gold origin-right"
+              className="block h-[1px] w-8 md:w-12 bg-gold origin-right"
             />
-            <span className="text-[10px] md:text-[11px] tracking-[0.35em] uppercase text-gold/80 font-light">
+            <span className="text-[9px] md:text-[10px] tracking-[0.35em] uppercase text-gold/80 font-light">
               Exclusive Mandate Services
             </span>
             <motion.span
               initial={{ scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{ delay: 1.6, duration: 0.6 }}
-              className="block h-[1px] w-10 md:w-14 bg-gold origin-left"
+              className="block h-[1px] w-8 md:w-12 bg-gold origin-left"
             />
           </div>
           <div className="flex items-center gap-3">
-            <span className="px-3 py-1 border border-white/15 text-[9px] md:text-[10px] tracking-[0.25em] uppercase text-off-white/50 font-light">
+            <span className="px-2.5 py-0.5 border border-white/15 text-[8px] md:text-[9px] tracking-[0.25em] uppercase text-off-white/50 font-light">
               Strategic Partner
             </span>
             <span className="w-[3px] h-[3px] rounded-full bg-gold/40" />
-            <span className="px-3 py-1 border border-white/15 text-[9px] md:text-[10px] tracking-[0.25em] uppercase text-off-white/50 font-light">
+            <span className="px-2.5 py-0.5 border border-white/15 text-[8px] md:text-[9px] tracking-[0.25em] uppercase text-off-white/50 font-light">
               Professional Realtor
             </span>
           </div>
         </motion.div>
 
         {/* Title */}
-        <h1 className="font-serif text-off-white leading-[0.88] select-none">
+        <h1 className="font-serif text-off-white leading-[0.9] select-none">
           {titleWords.map((word, i) => (
             <span key={word} className="block overflow-hidden">
               <motion.span
@@ -153,7 +156,7 @@ export default function Hero() {
                   duration: 1.1,
                   ease: [0.77, 0, 0.175, 1],
                 }}
-                className={`block text-[clamp(2rem,7vw,6.5rem)] ${
+                className={`block text-[clamp(1.75rem,5.2vw,4.75rem)] ${
                   i === 1
                     ? "italic font-light text-gold/90"
                     : "font-semibold"
@@ -171,7 +174,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.8, duration: 0.7 }}
-          className="mt-5 text-[11px] md:text-[13px] tracking-[0.12em] text-off-white/50 font-light italic max-w-sm leading-relaxed"
+          className="mt-4 text-[10px] md:text-[12px] tracking-[0.12em] text-off-white/50 font-light italic max-w-sm leading-relaxed"
         >
           &ldquo;Great things happen when Mewada gets involved&rdquo;
         </motion.p>
@@ -181,11 +184,11 @@ export default function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 2.1, duration: 0.7 }}
-          className="mt-7"
+          className="mt-5"
         >
           <Link
             href="/properties"
-            className="group inline-flex items-center gap-4 px-10 py-5 border border-gold/40 text-gold text-[11px] tracking-[0.25em] uppercase hover:bg-gold hover:text-charcoal transition-all duration-700"
+            className="group inline-flex items-center gap-3 px-8 py-4 border border-gold/40 text-gold text-[10px] md:text-[11px] tracking-[0.25em] uppercase hover:bg-gold hover:text-charcoal transition-all duration-700"
             data-hover
           >
             <span>Explore Properties</span>
